@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Damage Entry Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #dfe9f3, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #4CAF50;
+      outline: none;
+      box-shadow: 0 0 5px rgba(76,175,80,0.5);
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="form-container">
+  <h2>Damage Claim Entry</h2>
+
+  <form id="damageForm">
+
+    <label>Product Name</label>
+    <input type="text" name="product_name" required>
+
+    <label>SKU / Packing Size</label>
+    <input type="text" name="sku" required>
+
+    <label>Batch Number</label>
+    <input type="text" name="batch_number" required>
+
+    <label>MFG Date</label>
+    <input type="date" name="mfg_date" required>
+
+    <label>Expiry Date</label>
+    <input type="date" name="expiry_date" required>
+
+    <label>Quantity Supplied</label>
+    <input type="number" name="qty_supplied" required>
+
+    <label>Quantity Damaged</label>
+    <input type="number" name="qty_damaged" required>
+
+    <label>Rate</label>
+    <input type="number" name="rate" id="rate" required>
+
+    <label>Total Claim Amount</label>
+    <input type="number" name="total_claim" id="total_claim" readonly>
+
+    <button type="submit">Submit</button>
+
+  </form>
+</div>
+
+<script>
+  const qtyDamaged = document.querySelector("input[name='qty_damaged']");
+  const rate = document.getElementById("rate");
+  const totalClaim = document.getElementById("total_claim");
+
+  function calculateTotal() {
+    const total = (qtyDamaged.value || 0) * (rate.value || 0);
+    totalClaim.value = total;
+  }
+
+  qtyDamaged.addEventListener("input", calculateTotal);
+  rate.addEventListener("input", calculateTotal);
+</script>
+
+</body>
+</html>
