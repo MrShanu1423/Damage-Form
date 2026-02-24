@@ -109,6 +109,10 @@
 </div>
 
 <script>
+      fetch("https://script.google.com/macros/s/AKfycbxvKy8ctclMwJdZZjPmbpEi4RF5IMBlDRwXbXWTYcsE3H2mMO3clvbYqXapIkOMspoBzQ/exec", {
+    method: "POST",
+    body: JSON.stringify(data)
+})
   const qtyDamaged = document.querySelector("input[name='qty_damaged']");
   const rate = document.getElementById("rate");
   const totalClaim = document.getElementById("total_claim");
